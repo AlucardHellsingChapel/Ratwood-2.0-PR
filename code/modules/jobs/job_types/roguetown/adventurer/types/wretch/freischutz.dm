@@ -240,6 +240,7 @@
 	name = "'The Black Hand'"
 	desc = ""
 	icon_state = "bloodsword"
+	sheathe_icon = "zizorapier"
 	unenchantable = TRUE
 	possible_item_intents = list(/datum/intent/sword/cut, /datum/intent/sword/thrust/rapier, /datum/intent/sword/thrust/rapier/lunge, /datum/intent/sword/strike)
 	gripped_intents = list(/datum/intent/sword/thrust/estoc, /datum/intent/sword/thrust/estoc/lunge, /datum/intent/sword/strike)
