@@ -1,6 +1,6 @@
 #define VITAE_PER_DRINK 300
 
-/datum/advclass/wretch/twilight_blood_raider
+/datum/advclass/wretch/freischutz
 	name = "Freischütz"
 	tutorial = "Having harnessed Cain's GIFT, you came to be known as a vampir. With mastery over your newfound abilities, you obtained the weapon through honest or not-so-honest means, you carry the consequences of your actions across the surface of Grimoria, showcasing the true might of this blood-forged weapon."
 	allowed_sexes = list(MALE, FEMALE)
