@@ -1,8 +1,9 @@
 #define VITAE_PER_DRINK 300
+#define FREISCHUTZ_VITAE_PER_HIT 90
 
 /datum/advclass/wretch/freischutz
 	name = "Freischütz"
-	tutorial = "Having harnessed Cain's GIFT, you came to be known as a vampir. With mastery over your newfound abilities, you obtained the weapon through honest or not-so-honest means, you carry the consequences of your actions across the surface of Grimoria, showcasing the true might of this blood-forged weapon."
+	tutorial = "Having been given Cain's GIFT, you came to be known as a lycker. With a quick mastery over your newfound abilities, you liberated the weapon through questionable means. The consequences of your actions are carried with you, only growing with each step forwards, seeping into the dirt you walk across like the blood you've spilt, poisoning the earth. You do not intend to redeem yourself, or change what you've done. Instead, you will show those who come across you the power of this blood-forged weapon."
 	allowed_sexes = list(MALE, FEMALE)
 	disallowed_races = list(RACES_CONSTRUCT RACES_DESPISED RACES_OOZE)
 	outfit = /datum/outfit/job/roguetown/wretch/twilight_blood_raider
@@ -38,6 +39,7 @@
 
 /datum/outfit/job/roguetown/wretch/twilight_blood_raider/pre_equip(mob/living/carbon/human/H)
 	..()
+	to_chat(H, span_notice("You are the X'th vessel to have fallen victim to the weapon's grasp. It whispers to you, it commands you. It is a spirit with a name you cannot understand, yet you listen. It is your master and your protector. It is your König."))
 	H.adjust_blindness(-3)
 
 	H.set_blindness(0)
@@ -47,7 +49,7 @@
 	armor = /obj/item/clothing/suit/roguetown/armor/plate/fluted/zizo/bloodraider
 	pants = /obj/item/clothing/under/roguetown/platelegs/zizo/bloodraider
 	gloves = /obj/item/clothing/gloves/roguetown/plate/zizo/bloodraider
-	r_hand = /obj/item/rogueweapon/sword/sabre/stalker
+	r_hand = /obj/item/rogueweapon/sword/rapier/freischutz
 	belt = /obj/item/storage/belt/rogue/leather/double
 	backpack_contents = list(
 		/obj/item/reagent_containers/glass/bottle/rogue/healthpot = 1,
@@ -121,6 +123,9 @@
 	unenchantable = FALSE
 	var/active_item = FALSE
 
+/obj/item/clothing/head/roguetown/helmet/heavy/zizo/bascinet/bloodraider/ComponentInitialize()
+	AddComponent(/datum/component/cursed_item, TRAIT_CABAL, "ARMOR")
+
 /obj/item/clothing/head/roguetown/helmet/heavy/zizo/bascinet/bloodraider/equipped(mob/living/user, slot)
 	. = ..()
 	if(slot == SLOT_HEAD)
@@ -166,6 +171,9 @@
 	unenchantable = FALSE
 	resistance_flags = null
 
+/obj/item/clothing/under/roguetown/platelegs/zizo/bloodraider/ComponentInitialize()
+	AddComponent(/datum/component/cursed_item, TRAIT_CABAL, "ARMOR")
+
 /obj/item/clothing/under/roguetown/platelegs/zizo/Initialize(mapload)
 	. = ..()
 	AddComponent(/datum/component/item_equipped_movement_rustle, SFX_PLATE_STEP, 8)
@@ -180,6 +188,9 @@
 	armor_class = ARMOR_CLASS_LIGHT
 	unenchantable = FALSE
 
+/obj/item/clothing/gloves/roguetown/plate/zizo/bloodraider/ComponentInitialize()
+	AddComponent(/datum/component/cursed_item, TRAIT_CABAL, "ARMOR")
+
 /obj/item/clothing/shoes/roguetown/boots/armor/zizo/bloodraider
 	name = "raider's boots"
 	desc = "Custom-fitted sabatons, made from a series of interlinking darksteel plates."
@@ -190,6 +201,9 @@
 	armor = ARMOR_PLATE
 	armor_class = ARMOR_CLASS_LIGHT
 	unenchantable = FALSE
+
+/obj/item/clothing/shoes/roguetown/boots/armor/zizo/bloodraider/ComponentInitialize()
+	AddComponent(/datum/component/cursed_item, TRAIT_CABAL, "ARMOR")
 
 /obj/item/clothing/wrists/roguetown/bracers/zizo/bloodraider
 	name = "raider's bracers"
@@ -202,6 +216,9 @@
 	allowed_race = NON_DWARVEN_RACE_TYPES
 	armor_class = ARMOR_CLASS_LIGHT
 	unenchantable = FALSE
+
+/obj/item/clothing/wrists/roguetown/bracers/zizo/bloodraider/ComponentInitialize()
+	AddComponent(/datum/component/cursed_item, TRAIT_CABAL, "ARMOR")
 
 /obj/item/clothing/suit/roguetown/armor/gambeson/bloodraider
 	name = "raider's gambeson"
@@ -216,3 +233,34 @@
 /obj/item/clothing/suit/roguetown/armor/gambeson/bloodraider/Initialize(mapload)
 	. = ..()
 	AddComponent(/datum/component/cursed_item, TRAIT_CABAL, "ARMOR")
+
+// Sword
+
+/obj/item/rogueweapon/sword/rapier/freischutz
+	name = "'The Black Hand'"
+	desc = ""
+	icon_state = "bloodsword"
+	unenchantable = TRUE
+	possible_item_intents = list(/datum/intent/sword/cut, /datum/intent/sword/thrust/rapier, /datum/intent/sword/thrust/rapier/lunge, /datum/intent/sword/strike)
+	gripped_intents = list(/datum/intent/sword/thrust/estoc, /datum/intent/sword/thrust/estoc/lunge, /datum/intent/sword/strike)
+	force = 25
+	force_wielded = 30
+	max_blade_int = 300
+	max_integrity = 300
+
+/obj/item/rogueweapon/sword/rapier/freischutz/Initialize(mapload)
+	. = ..()
+	AddComponent(/datum/component/cursed_item, TRAIT_CABAL, "SWORD")
+	RegisterSignal(src, COMSIG_ITEM_ATTACK_EFFECT_SELF, PROC_REF(on_flesh_hit))
+
+/obj/item/rogueweapon/sword/rapier/freischutz/proc/on_flesh_hit(obj/item/source, mob/living/user, obj/item/bodypart/affecting, datum/intent/intent, mob/living/victim, selzone)
+	SIGNAL_HANDLER
+	if(!HAS_TRAIT(user, TRAIT_VAMPBITE) || !affecting || affecting.status != BODYPART_ORGANIC || victim == user)
+		return
+	var/vitae_drained = min(FREISCHUTZ_VITAE_PER_HIT, victim.get_bloodpool())
+	if(vitae_drained <= 0)
+		return
+	victim.adjust_bloodpool(-vitae_drained)
+	user.adjust_bloodpool(vitae_drained)
+
+#undef FREISCHUTZ_VITAE_PER_HIT
