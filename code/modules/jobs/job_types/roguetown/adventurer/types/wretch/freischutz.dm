@@ -6,7 +6,7 @@
 	tutorial = "Having been given Cain's GIFT, you came to be known as a lycker. With a quick mastery over your newfound abilities, you liberated the weapon through questionable means. The consequences of your actions are carried with you, only growing with each step forwards, seeping into the dirt you walk across like the blood you've spilt, poisoning the earth. You do not intend to redeem yourself, or change what you've done. Instead, you will show those who come across you the power of this blood-forged weapon."
 	allowed_sexes = list(MALE, FEMALE)
 	disallowed_races = list(RACES_CONSTRUCT RACES_DESPISED RACES_OOZE)
-	outfit = /datum/outfit/job/roguetown/wretch/twilight_blood_raider
+	outfit = /datum/outfit/job/roguetown/wretch/freischutz
 	category_tags = list(CTAG_WRETCH)
 	class_select_category = CLASS_CAT_RANGER
 	traits_applied = list(TRAIT_DODGEEXPERT, TRAIT_ARCYNE)
@@ -37,18 +37,18 @@
 		/datum/skill/misc/medicine = SKILL_LEVEL_APPRENTICE,
 	)
 
-/datum/outfit/job/roguetown/wretch/twilight_blood_raider/pre_equip(mob/living/carbon/human/H)
+/datum/outfit/job/roguetown/wretch/freischutz/pre_equip(mob/living/carbon/human/H)
 	..()
 	to_chat(H, span_notice("You are the X'th vessel to have fallen victim to the weapon's grasp. It whispers to you, it commands you. It is a spirit with a name you cannot understand, yet you listen. It is your master and your protector. It is your König."))
 	H.adjust_blindness(-3)
 
 	H.set_blindness(0)
 	backl = /obj/item/storage/backpack/rogue/satchel/black
-	neck = /obj/item/clothing/neck/roguetown/chaincoif/chainmantle/bloodraider
-	head = /obj/item/clothing/head/roguetown/helmet/heavy/zizo/bascinet/bloodraider
-	armor = /obj/item/clothing/suit/roguetown/armor/plate/fluted/zizo/bloodraider
-	pants = /obj/item/clothing/under/roguetown/platelegs/zizo/bloodraider
-	gloves = /obj/item/clothing/gloves/roguetown/plate/zizo/bloodraider
+	neck = /obj/item/clothing/neck/roguetown/chaincoif/chainmantle/freischutz
+	head = /obj/item/clothing/head/roguetown/helmet/heavy/zizo/bascinet/freischutz
+	armor = /obj/item/clothing/suit/roguetown/armor/plate/fluted/zizo/freischutz
+	pants = /obj/item/clothing/under/roguetown/platelegs/zizo/freischutz
+	gloves = /obj/item/clothing/gloves/roguetown/plate/zizo/freischutz
 	r_hand = /obj/item/rogueweapon/sword/rapier/freischutz
 	belt = /obj/item/storage/belt/rogue/leather/double
 	backpack_contents = list(
@@ -59,16 +59,16 @@
 		/obj/item/chalk = 1,
 		/obj/item/rogueweapon/spellbook = 1)
 	H.set_patron(/datum/patron/inhumen/zizo)
-	ADD_TRAIT(H, TRAIT_NOHUNGER, "bloodraider")
-	ADD_TRAIT(H, TRAIT_NOBREATH, "bloodraider")
-	ADD_TRAIT(H, TRAIT_VAMPBITE, "bloodraider")
-	ADD_TRAIT(H, TRAIT_NASTY_EATER, "bloodraider")
-	ADD_TRAIT(H, TRAIT_DARKVISION, "bloodraider")
-	ADD_TRAIT(H, TRAIT_NOSLEEP, "bloodraider")
-	ADD_TRAIT(H, TRAIT_SILVER_WEAK, "bloodraider")
-	shoes = /obj/item/clothing/shoes/roguetown/boots/armor/zizo/bloodraider
-	wrists = /obj/item/clothing/wrists/roguetown/bracers/zizo/bloodraider
-	shirt = /obj/item/clothing/suit/roguetown/armor/gambeson/bloodraider
+	ADD_TRAIT(H, TRAIT_NOHUNGER, "freischutz")
+	ADD_TRAIT(H, TRAIT_NOBREATH, "freischutz")
+	ADD_TRAIT(H, TRAIT_VAMPBITE, "freischutz")
+	ADD_TRAIT(H, TRAIT_NASTY_EATER, "freischutz")
+	ADD_TRAIT(H, TRAIT_DARKVISION, "freischutz")
+	ADD_TRAIT(H, TRAIT_NOSLEEP, "freischutz")
+	ADD_TRAIT(H, TRAIT_SILVER_WEAK, "freischutz")
+	shoes = /obj/item/clothing/shoes/roguetown/boots/armor/zizo/freischutz
+	wrists = /obj/item/clothing/wrists/roguetown/bracers/zizo/freischutz
+	shirt = /obj/item/clothing/suit/roguetown/armor/gambeson/freischutz
 	beltr = /obj/item/quiver/bullet
 	beltl = /obj/item/rogueweapon/scabbard/sword
 	H.grant_language(/datum/language/undead)
@@ -88,7 +88,7 @@
 		new_antag.clan_selected = TRUE
 		H.mind.add_antag_datum(new_antag)
 
-/datum/outfit/job/roguetown/wretch/twilight_blood_raider/proc/on_drink_blood(mob/living/drinker, mob/living/target)
+/datum/outfit/job/roguetown/wretch/freischutz/proc/on_drink_blood(mob/living/drinker, mob/living/target)
 	SIGNAL_HANDLER
 
 	drinker.adjust_bloodpool(VITAE_PER_DRINK)
@@ -97,7 +97,7 @@
 
 // ARMOR
 
-/obj/item/clothing/neck/roguetown/chaincoif/chainmantle/bloodraider
+/obj/item/clothing/neck/roguetown/chaincoif/chainmantle/freischutz
 	name = "raider's chain mantle"
 	desc = "A thicker and more durable piece of neck protection that also covers the mouth when pulled up."
 	icon_state = "bloodchainmantle"
@@ -105,11 +105,11 @@
 	icon = 'icons/roguetown/clothing/neck.dmi'
 	mob_overlay_icon = 'icons/roguetown/clothing/onmob/neck.dmi'
 
-/obj/item/clothing/neck/roguetown/chaincoif/chainmantle/bloodraider/Initialize(mapload)
+/obj/item/clothing/neck/roguetown/chaincoif/chainmantle/freischutz/Initialize(mapload)
 	. = ..()
 	AddComponent(/datum/component/cursed_item, TRAIT_CABAL, "ARMOR")
 
-/obj/item/clothing/head/roguetown/helmet/heavy/zizo/bascinet/bloodraider
+/obj/item/clothing/head/roguetown/helmet/heavy/zizo/bascinet/freischutz
 	name = "raider's helmet"
 	desc = "A darksteel helmet that doesn't obstruct the wearer's vision. Fitted with a sharp horn for the most desperate situations."
 	icon = 'icons/roguetown/clothing/head.dmi'
@@ -123,10 +123,10 @@
 	unenchantable = FALSE
 	var/active_item = FALSE
 
-/obj/item/clothing/head/roguetown/helmet/heavy/zizo/bascinet/bloodraider/ComponentInitialize()
+/obj/item/clothing/head/roguetown/helmet/heavy/zizo/bascinet/freischutz/ComponentInitialize()
 	AddComponent(/datum/component/cursed_item, TRAIT_CABAL, "ARMOR")
 
-/obj/item/clothing/head/roguetown/helmet/heavy/zizo/bascinet/bloodraider/equipped(mob/living/user, slot)
+/obj/item/clothing/head/roguetown/helmet/heavy/zizo/bascinet/freischutz/equipped(mob/living/user, slot)
 	. = ..()
 	if(slot == SLOT_HEAD)
 		active_item = TRUE
@@ -134,7 +134,7 @@
 		to_chat(user, span_red("Unholy strands of darksteel worm into your flesh as the visor chitters. Her symbiotic malice tightens your jaw with predatory intent.."))
 	return
 
-/obj/item/clothing/head/roguetown/helmet/heavy/zizo/bascinet/bloodraider/dropped(mob/living/user)
+/obj/item/clothing/head/roguetown/helmet/heavy/zizo/bascinet/freischutz/dropped(mob/living/user)
 	..()
 	if(!active_item)
 		return
@@ -142,7 +142,7 @@
 	REMOVE_TRAIT(user, TRAIT_BITERHELM, TRAIT_GENERIC)
 	to_chat(user, span_red("..and like that, the darksteel strands recede back into the helmet. Her oppressive grip releases your jaw, leaving a cold, hollow ache."))
 
-/obj/item/clothing/suit/roguetown/armor/plate/fluted/zizo/bloodraider
+/obj/item/clothing/suit/roguetown/armor/plate/fluted/zizo/freischutz
 	name = "raider's cuirass"
 	desc = "An elegant cuirass that doesn't restrict movement, intimidates enemies, and is simply beautiful. What more could you need?"
 	icon = 'icons/roguetown/clothing/armor.dmi'
@@ -155,10 +155,10 @@
 	unenchantable = FALSE
 	smelt_bar_num = 1
 
-/obj/item/clothing/suit/roguetown/armor/plate/cuirass/bloodraider/ComponentInitialize()
+/obj/item/clothing/suit/roguetown/armor/plate/cuirass/freischutz/ComponentInitialize()
 	AddComponent(/datum/component/cursed_item, TRAIT_CABAL, "ARMOR")
 
-/obj/item/clothing/under/roguetown/platelegs/zizo/bloodraider
+/obj/item/clothing/under/roguetown/platelegs/zizo/freischutz
 	name = "raider's splinted leggings"
 	desc = "Raider's best friend, designed to protect the legs while still providing almost complete free range of movement."
 	icon = 'icons/roguetown/clothing/pants.dmi'
@@ -171,14 +171,14 @@
 	unenchantable = FALSE
 	resistance_flags = null
 
-/obj/item/clothing/under/roguetown/platelegs/zizo/bloodraider/ComponentInitialize()
+/obj/item/clothing/under/roguetown/platelegs/zizo/freischutz/ComponentInitialize()
 	AddComponent(/datum/component/cursed_item, TRAIT_CABAL, "ARMOR")
 
 /obj/item/clothing/under/roguetown/platelegs/zizo/Initialize(mapload)
 	. = ..()
 	AddComponent(/datum/component/item_equipped_movement_rustle, SFX_PLATE_STEP, 8)
 
-/obj/item/clothing/gloves/roguetown/plate/zizo/bloodraider
+/obj/item/clothing/gloves/roguetown/plate/zizo/freischutz
 	name = "raider's gauntlets"
 	desc = "Clawed plate gauntlets, capable of tormenting N'wah with their tips."
 	icon = 'icons/roguetown/clothing/gloves.dmi'
@@ -188,10 +188,10 @@
 	armor_class = ARMOR_CLASS_LIGHT
 	unenchantable = FALSE
 
-/obj/item/clothing/gloves/roguetown/plate/zizo/bloodraider/ComponentInitialize()
+/obj/item/clothing/gloves/roguetown/plate/zizo/freischutz/ComponentInitialize()
 	AddComponent(/datum/component/cursed_item, TRAIT_CABAL, "ARMOR")
 
-/obj/item/clothing/shoes/roguetown/boots/armor/zizo/bloodraider
+/obj/item/clothing/shoes/roguetown/boots/armor/zizo/freischutz
 	name = "raider's boots"
 	desc = "Custom-fitted sabatons, made from a series of interlinking darksteel plates."
 	icon = 'icons/roguetown/clothing/feet.dmi'
@@ -202,10 +202,10 @@
 	armor_class = ARMOR_CLASS_LIGHT
 	unenchantable = FALSE
 
-/obj/item/clothing/shoes/roguetown/boots/armor/zizo/bloodraider/ComponentInitialize()
+/obj/item/clothing/shoes/roguetown/boots/armor/zizo/freischutz/ComponentInitialize()
 	AddComponent(/datum/component/cursed_item, TRAIT_CABAL, "ARMOR")
 
-/obj/item/clothing/wrists/roguetown/bracers/zizo/bloodraider
+/obj/item/clothing/wrists/roguetown/bracers/zizo/freischutz
 	name = "raider's bracers"
 	desc = "A pair of steel vambraces, protecting the arms from blows-most-foul. Painted in black and red"
 	icon = 'icons/roguetown/clothing/wrists.dmi'
@@ -217,10 +217,10 @@
 	armor_class = ARMOR_CLASS_LIGHT
 	unenchantable = FALSE
 
-/obj/item/clothing/wrists/roguetown/bracers/zizo/bloodraider/ComponentInitialize()
+/obj/item/clothing/wrists/roguetown/bracers/zizo/freischutz/ComponentInitialize()
 	AddComponent(/datum/component/cursed_item, TRAIT_CABAL, "ARMOR")
 
-/obj/item/clothing/suit/roguetown/armor/gambeson/bloodraider
+/obj/item/clothing/suit/roguetown/armor/gambeson/freischutz
 	name = "raider's gambeson"
 	desc = "A strong loosely worn quilted shirt that places little weight on the arms and legs, usually worn for protection from spiders "
 	icon = 'icons/roguetown/clothing/shirts.dmi'
@@ -230,7 +230,7 @@
 	color = null
 	max_integrity = ARMOR_INT_CHEST_LIGHT_ANTAG
 
-/obj/item/clothing/suit/roguetown/armor/gambeson/bloodraider/Initialize(mapload)
+/obj/item/clothing/suit/roguetown/armor/gambeson/freischutz/Initialize(mapload)
 	. = ..()
 	AddComponent(/datum/component/cursed_item, TRAIT_CABAL, "ARMOR")
 
