@@ -24,6 +24,7 @@ GLOBAL_LIST_EMPTY(vampire_objects)
 	var/forced = FALSE
 	var/datum/clan/forcing_clan
 	var/generation
+	var/can_sire = TRUE
 	var/research_points = 10
 	var/research_spent = 0
 	var/list/pre_embrace_state
@@ -252,5 +253,3 @@ GLOBAL_LIST_EMPTY(vampire_objects)
 
 /datum/antagonist/vampire/ancillae/New(incoming_clan = /datum/clan/nosferatu, forced_clan = FALSE, generation = GENERATION_ANCILLAE)
 	. = ..()
-
-

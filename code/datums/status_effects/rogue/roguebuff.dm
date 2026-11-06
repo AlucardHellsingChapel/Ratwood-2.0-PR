@@ -2557,6 +2557,20 @@
 	effectedstats[STATKEY_STR] = arguments[2]
 	. = ..()
 
+/datum/status_effect/buff/auspex
+	id = "auspex"
+	alert_type = /atom/movable/screen/alert/status_effect/buff
+	effectedstats = list(STATKEY_PER = 1)
+	status_type = STATUS_EFFECT_REPLACE
+
+/atom/movable/screen/alert/status_effect/buff/auspex	
+	name = "Auspex"
+	icon_state = "buff"
+
+/datum/status_effect/buff/auspex/New(list/arguments)
+	effectedstats[STATKEY_PER] = arguments[2]
+	. = ..()
+
 /datum/status_effect/buff/obfuscate_veil
 	id = "obfuscate_veil"
 	alert_type = /atom/movable/screen/alert/status_effect/buff/obfuscate_veil

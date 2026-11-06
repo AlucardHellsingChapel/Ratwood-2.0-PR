@@ -1,3 +1,4 @@
+
 //bitflags to check for certain conditions determining ability to actually cast a coven
 //flags overlap, like COVEN_CHECK_CAPABLE covers COVEN_CHECK_CONSCIOUS and COVEN_CHECK_TORPOR
 ///Caster must not be in Torpor
