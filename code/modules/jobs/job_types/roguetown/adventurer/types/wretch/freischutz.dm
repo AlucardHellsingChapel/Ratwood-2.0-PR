@@ -238,7 +238,7 @@
 
 /obj/item/rogueweapon/sword/rapier/freischutz
 	name = "'The Black Hand'"
-	desc = ""
+	desc = "A dreadful looking armament, it sizzles with runes not of this world. Its design appears familiar to weapons used by dark elves, but a deeper glean reveals this weapon holds an insidious kind of evil. Among its runes one can spot various wards, meant to hold evil spirits, curses and all other manner of terrors."
 	icon_state = "bloodsword"
 	sheathe_icon = "zizorapier"
 	unenchantable = TRUE
@@ -275,7 +275,7 @@
 #define BLOODLOCK_VITAE_PER_HIT 300
 
 /obj/item/gun/ballistic/revolver/rune/twilight_runelock/rifle/twilight_bloodlock
-	name = "Blutkönig"
+	name = "Blütgeschütz"
 	desc = "A rifle cast in a lightless glen at midnight, by a hand that never gave its name. Six of its bullets fly where you aim. The seventh flies where it pleases. It looks..</br><font color='FF0000'>..alive?</font>"
 	icon = 'icons/roguetown/weapons/64.dmi'
 	icon_state = "bloodlock"
@@ -370,7 +370,7 @@
 			to_chat(H, span_warning("The weapon needs more blood!"))
 			return
 		if(prob(15))
-			to_chat(H, "<span style='color:#5E2129'>Blutkönig</span> slurs, " + span_cult(pick("<i>\"Yes, yes, YES! What bliss...\"</i>", "<i>\"This surge of power... Shoot the mutt!\"</i>", "<i>\"They'll pay for raising a blade against you!\"</i>")))
+			to_chat(H, "<span style='color:#5E2129'>Blütgeschütz</span> slurs, " + span_cult(pick("<i>\"Yes, yes, YES! What bliss...\"</i>", "<i>\"This surge of power... Shoot the mutt!\"</i>", "<i>\"They'll pay for raising a blade against you!\"</i>")))
 		playsound(src, 'sound/firearm/bloodlock_reload.ogg', 100, FALSE)
 		var/cost = vitae_cost
 		var/casing_type = bullet_variants[selected_variant]
