@@ -83,7 +83,6 @@
 	if(H.mind)
 		H.adjust_skillrank_up_to(/datum/skill/magic/blood, 4, TRUE)
 		var/datum/antagonist/vampire/new_antag = new /datum/antagonist/vampire(generation = GENERATION_NEONATE)
-		new_antag.can_sire = FALSE
 		new_antag.default_clan = /datum/clan/blood_raider
 		new_antag.clan_selected = TRUE
 		H.mind.add_antag_datum(new_antag)

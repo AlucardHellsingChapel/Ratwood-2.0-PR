@@ -24,7 +24,6 @@ GLOBAL_LIST_EMPTY(vampire_objects)
 	var/forced = FALSE
 	var/datum/clan/forcing_clan
 	var/generation
-	var/can_sire = TRUE
 	var/research_points = 10
 	var/research_spent = 0
 	var/list/pre_embrace_state

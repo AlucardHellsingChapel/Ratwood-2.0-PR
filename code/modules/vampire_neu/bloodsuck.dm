@@ -122,7 +122,7 @@
 			victim.death()
 			return
 
-	if(VDrinker.can_sire && !victim.clan && victim.mind && ishuman(victim) && !HAS_TRAIT(victim, TRAIT_UNLYCKERABLE) && VDrinker.generation > GENERATION_THINBLOOD && victim.get_blood_volume() <= BLOOD_VOLUME_BAD)
+	if(!victim.clan && victim.mind && ishuman(victim) && !HAS_TRAIT(victim, TRAIT_UNLYCKERABLE) && VDrinker.generation > GENERATION_THINBLOOD && victim.get_blood_volume() <= BLOOD_VOLUME_BAD)
 		if(alert(src, "Would you like to sire a new spawn?", "THE CURSE OF KAIN", "MAKE IT SO", "I RESCIND") != "MAKE IT SO")
 			to_chat(src, span_warning("I decide [victim] is unworthy."))
 		else
@@ -133,7 +133,7 @@
 		return
 
 	var/datum/antagonist/vampire/VDrinker = sire?.mind?.has_antag_datum(/datum/antagonist/vampire)
-	if(!istype(VDrinker) || !VDrinker.can_sire)
+	if(!istype(VDrinker))
 		return
 
 	var/datum/mind/original_mind = mind
