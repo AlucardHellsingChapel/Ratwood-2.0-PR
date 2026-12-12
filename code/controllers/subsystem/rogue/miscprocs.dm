@@ -465,4 +465,3 @@ GLOBAL_LIST_EMPTY(miracle_tiers)
 				if(isnull(GLOB.miracle_tiers[mtype]) || tier < GLOB.miracle_tiers[mtype])
 					GLOB.miracle_tiers[mtype] = tier
 	return GLOB.miracle_tiers[miracle_type]
-	
